@@ -1,15 +1,7 @@
 # Casino
 
-### To-do
-
-- [ ] Cleanup xml -> REACT -- 1/2 days --
-- [x] Backup Workers ( στο config να βάζεις πόσα backups θέλεις να υπάρχουν ) -- 2/3 days --
-- [x] Backup Master -- 1 day --
-- [x] Log Out -- 30min --
-- [x] Add Game to Favorites -- 0.5 day --
-- [x] Manager DashBoard -- 3 days --
-- [ ] Transaction System (deposit, withdraw...) -- 3 days --
-- [ ] Clean up directory (it is too long)
+Distributed Casino System. It is a platform with separate applications for users and managers. The system uses HAProxy to route connections, where all available master nodes handle incoming requests; if one fails, HAProxy redirects new connections to healthy remaining nodes. Worker nodes process games and store all player data. A reducer aggregates data from multiple workers, enabling features like game search and tracking a player’s cumulative earnings across all games. You can configure one or multiple backup master nodes so that if one fails, others take over—similarly, you can set up one or more backup worker nodes where player data is replicated to successor (backup) nodes for redundancy.
+Diagrams located at the bottom of readme file.
 
 ### How to run from project (from terminal ):
 
@@ -74,3 +66,25 @@ Workers
         |
         +--> Random Generator Server
 ```
+
+## Architecture diagrams
+
+### Casino system overview
+
+![Casino system overview](docs/diagrams/casino%20overview.png)
+
+### Play flow
+
+![Play flow from tapping Play to receiving the result and new balance](docs/diagrams/when%20you%20tap%20play.png)
+
+### Game search
+
+![Game search from the app through the Master, Workers and Reducer](docs/diagrams/search%20for%20games.png)
+
+### Worker failover and recovery
+
+![Worker failover and recovery](docs/diagrams/when%20a%20worker%20goes%20down.png)
+
+### Master failover and recovery
+
+![Master failover and recovery](docs/diagrams/when%20a%20master%20goes%20down.png)
